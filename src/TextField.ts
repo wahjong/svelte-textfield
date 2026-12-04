@@ -9,7 +9,6 @@ interface TextFieldElement extends HTMLElement {
 document.querySelectorAll<TextFieldElement>('textfield').forEach((ele, i) => {
 
     console.log('%cele.dataset', 'background-color:purple', ele.dataset);
-
     const name = ele.dataset.name || 'textfield_' + i;
     console.log('%cname', 'background-color:purple', name);
 
@@ -50,4 +49,5 @@ document.querySelectorAll<TextFieldElement>('textfield').forEach((ele, i) => {
         }
     });
 
+    console.log('window[name]', window[name].componentName);
 });

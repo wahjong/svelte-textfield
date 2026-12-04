@@ -101,18 +101,21 @@ export function contenteditable(node: HTMLElement, type: string) {
         console.log('%ccontenteditable.handleKey', 'background-color:green', event);
         console.log('%cevent.key:%s, event.shiftKey:%s, event.ctrlKey:%s', 'background-color:purple', event.key, event.shiftKey, event.ctrlKey);
 
+        if (event.key == 'a' && event.ctrlKey) return;
+
         if (
             (node.dataset.type == 'lines'
                 && event.key == 'Enter'
                 && !event.shiftKey
             )
-            || (node.dataset.type == 'line' && event.key == 'Enter')
             || (event.key == 'b' && event.ctrlKey)
             || (event.key == 'i' && event.ctrlKey)
             || (event.key == 'u' && event.ctrlKey)
-            || (
-                !/ArrowLeft|ArrowRight|Left|Right|Backspace|Delete|Del/.test(event.key)
-                && this.textContent.length >= Number(node.dataset.length ?? '0')
+            || (node.dataset.type == 'line' && event.key == 'Enter')
+            || (node.dataset.length
+                    && !/ArrowLeft|ArrowRight|Left|Right|Backspace|Delete|Del/.test(event.key)
+                    && this.textContent.length >= Number(node.dataset.length
+                )
             )
         ) {
             console.log('%cevent.preventDefault()', 'background-color:brown');

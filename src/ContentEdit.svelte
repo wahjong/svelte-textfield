@@ -1,7 +1,7 @@
 <script module lang="ts">
 export type AriaAutocomplete = 'none' | 'inline' | 'list' | 'both';
-export type AriaExpanded = boolean | null | undefined;
-export type AriaHaspopup = 'dialog' | 'menu' | 'grid' | 'listbox' | 'tree' | boolean | null | undefined;
+export type AriaExpanded = boolean | null;
+export type AriaHaspopup = 'dialog' | 'menu' | 'grid' | 'listbox' | 'tree' | boolean | null;
 </script>
 
 <script lang="ts">
@@ -13,20 +13,19 @@ type Props = {
     ariaActivedescendant?: string;
     ariaAutocomplete?: AriaAutocomplete;
     ariaControls?: string;
+    ariaDescribedby?: string;
     ariaExpanded?: AriaExpanded;
     ariaHaspopup?: AriaHaspopup;
     ariaLabel?: string;
-
+    ariaLabelledby?: string;
+    ariaMultiLine?: boolean;
     content?: string;
     cssclass?: string;
-    describedby?: string;
     focused: boolean;
     id?: string;
-    labelledby?: string;
     length?: string;
     placeholder?: string;
     propagate: boolean;
-    role?: 'textbox';
     type: 'lines' | 'line';
 
     onBlur: (content: string, event: FocusEvent) => void;
@@ -37,22 +36,22 @@ type Props = {
 
 let {
     ariaActivedescendant,
-    ariaAutocomplete = 'none',
+    ariaAutocomplete,
     ariaControls,
+    ariaDescribedby,
     ariaExpanded,
     ariaHaspopup,
     ariaLabel,
+    ariaLabelledby,
+    ariaMultiLine,
 
     content = '',
     cssclass,
-    describedby,
     focused = $bindable(false),
     id,
-    labelledby,
     length,
     placeholder,
     propagate = false,
-    role = 'textbox',
     type = 'line',
 
     onEdit,
@@ -105,35 +104,43 @@ function clickLabel(event: MouseEvent) {
 </script>
 
 <!-- ContentEdit.svelte -->
+<!-- ariaActivedescendant: {ariaActivedescendant} {typeof ariaActivedescendant},<br/> -->
+<!-- ariaAutocomplete: {ariaAutocomplete} {typeof ariaAutocomplete},<br/> -->
+<!-- ariaControls: {ariaControls} {typeof ariaControls},<br/> -->
+<!-- ariaDescribedby: {ariaDescribedby} {typeof ariaDescribedby},<br/> -->
+<!-- ariaExpanded: {ariaExpanded} {typeof ariaExpanded},<br/> -->
+<!-- ariaHaspopup: {ariaHaspopup} {typeof ariaHaspopup},<br/> -->
+<!-- ariaLabel: {ariaLabel} {typeof ariaLabel},<br/> -->
+<!-- ariaLabelledby: {ariaLabelledby} {typeof ariaLabelledby},<br/> -->
+<!-- ariaMultiLine: {ariaMultiLine} {typeof ariaMultiLine},<br/> -->
 <!-- content: {content}, -->
 <!-- editor: {editor}, -->
 <!-- focused: {focused}, -->
 <!-- id: {id}, -->
 <!-- isempty: {isempty} -->
-<!-- describedby: {describedby}, -->
-<!-- labelledby: {labelledby}, -->
 <!-- placeholder: {placeholder}, -->
-<!-- role: {role}, -->
 <!-- type: {type}, -->
 
 <span
     {id}
     bind:this={editor}
     class:isempty
-    class={cssclass}
-    contenteditable="true"
-    role={role}
-    spellcheck="false"
 
     aria-activedescendant={ariaActivedescendant}
     aria-autocomplete={ariaAutocomplete}
     aria-controls={ariaControls}
-    aria-describedby={describedby ? describedby : null}
+    aria-describedby={ariaDescribedby}
     aria-expanded={ariaExpanded}
     aria-haspopup={ariaHaspopup}
     aria-label={ariaLabel}
-    aria-labelledby={labelledby ? labelledby : null}
-    aria-multiline={type == 'lines' ? true : false}
+    aria-labelledby={ariaLabelledby}
+    aria-multiline={ariaMultiLine}
+
+    class={cssclass}
+    contenteditable="true"
+    role="textbox"
+    spellcheck="false"
+    tabindex="0"
 
     data-length={length}
     data-placeholder={placeholder}

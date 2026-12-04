@@ -3,7 +3,7 @@ import ContentEdit from './ContentEdit.svelte';
 import type { AriaAutocomplete, AriaExpanded, AriaHaspopup } from './ContentEdit.svelte';
 
 type Props = {
-    dataset: DOMStringMap;
+    dataset?: DOMStringMap;
     cssclass?: string;
     id?: string;
     length?: string;
@@ -23,7 +23,7 @@ let {
     onChange,
     placeholder,
     target,
-    textContent,
+    textContent = $bindable(),
     type = 'line',
     width,
 }: Props = $props();
@@ -31,15 +31,46 @@ let {
 let root = $state<HTMLSpanElement>();
 let cedit = $state<ContentEdit>();
 
-let ariaActivedescendant = $state<string>();
-let ariaAutocomplete = $state<AriaAutocomplete>();
-let ariaControls = $state<string>();
-let ariaExpanded = $state<AriaExpanded>();
-let ariaHaspopup = $state<AriaHaspopup>();
-let ariaLabel = $state<string>();
+let ariaActivedescendant = $derived(dataset['ariaActivedescendant']);
+let ariaAutocomplete: AriaAutocomplete | undefined = $derived.by(() => {
+    const value = dataset['ariaAutocomplete'];
+
+    if (
+        value === 'none'
+        || value === 'inline'
+        || value === 'list'
+        || value === 'both'
+    ) {
+        return value;
+    }
+    return undefined;
+});
+let ariaControls = $derived(dataset['ariaControls']);
+let ariaDescribedby = $derived(dataset['ariaDescribedby']);
+let ariaExpanded = $derived(dataset['ariaExpanded'] ? dataset['ariaExpanded'] === 'true' : undefined);
+let ariaHaspopup: AriaHaspopup | undefined = $derived.by(() => {
+    const value = dataset['ariaHaspopup'];
+
+    if (value === 'true') return true;
+    if (value === 'false') return false;
+
+    if (
+        value === 'dialog'
+        || value === 'menu'
+        || value === 'grid'
+        || value === 'listbox'
+        || value === 'tree'
+    ) {
+        return value;
+    }
+
+    return undefined;
+});
+let ariaLabel = $derived(dataset['ariaLabel']);
+let ariaLabelledby = $derived(dataset['ariaLabelledby']);
+let ariaMultiLine = $derived(type === 'lines' ? true : false);
+
 let focused = $state(false);
-let describedby = $derived(dataset ? dataset['describedby'] : '');
-let labelledby = $derived(dataset ? dataset['labelledby'] : '');
 
 var observer = new MutationObserver(function(mutations) {
     mutations.forEach(function(mutation) {
@@ -54,7 +85,7 @@ if (target) {
     observer.observe(target, {
         attributes: true,
         attributeOldValue : true,
-        attributeFilter: ['data-describedby','data-labelledby']
+        attributeFilter: ['data-aria-describedby','data-aria-labelledby']
     });
 
 }
@@ -86,6 +117,8 @@ function focusHandler(content: string, event: FocusEvent) {
     console.log('%cTextField.focusHandler', 'background-color:green', content, event);
 }
 
+export const componentName = 'TextField';
+
 export function getText() {
     console.log('%cTextField.getText', 'background-color:green');
     return textContent;
@@ -104,20 +137,20 @@ export function focus() {
 </script>
 
 <!-- TextField.svelte -->
-
-<!-- ariaActivedescendant: {ariaActivedescendant}, -->
-<!-- ariaAutocomplete: {ariaAutocomplete}, -->
-<!-- ariaControls: {ariaControls}, -->
-<!-- ariaExpanded: {ariaExpanded}, -->
-<!-- ariaLabel: {ariaLabel}, -->
-
+<!-- ariaActivedescendant: {ariaActivedescendant} {typeof ariaActivedescendant},<br/> -->
+<!-- ariaAutocomplete: {ariaAutocomplete} {typeof ariaAutocomplete},<br/> -->
+<!-- ariaControls: {ariaControls} {typeof ariaControls},<br/> -->
+<!-- ariaDescribedby: {ariaDescribedby} {typeof ariaDescribedby},<br/> -->
+<!-- ariaExpanded: {ariaExpanded} {typeof ariaExpanded},<br/> -->
+<!-- ariaHaspopup: {ariaHaspopup} {typeof ariaHaspopup},<br/> -->
+<!-- ariaLabel: {ariaLabel} {typeof ariaLabel},<br/> -->
+<!-- ariaLabelledby: {ariaLabelledby} {typeof ariaLabelledby},<br/> -->
+<!-- ariaMultiLine: {ariaMultiLine} {typeof ariaMultiLine},<br/> -->
 <!-- cedit: {cedit}, -->
 <!-- cssclass: {cssclass}, -->
 <!-- dataset: {JSON.stringify(dataset)}, -->
-<!-- describedby: {describedby}, -->
 <!-- focused: {focused}, -->
 <!-- id: {id}, -->
-<!-- labelledby: {labelledby}, -->
 <!-- length: {length}, -->
 <!-- onChange: {onChange}, -->
 <!-- placeholder: {placeholder}, -->
@@ -176,9 +209,12 @@ export function focus() {
         {ariaActivedescendant}
         {ariaAutocomplete}
         {ariaControls}
+        {ariaDescribedby}
         {ariaExpanded}
-        {ariaLabel}
         {ariaHaspopup}
+        {ariaLabelledby}
+        {ariaLabel}
+        {ariaMultiLine}
 
         {cssclass}
         {id}
@@ -192,9 +228,6 @@ export function focus() {
         content={textContent}
         propagate={true}
 
-        {describedby}
-        {labelledby}
-
         onBlur={blurHandler}
         onEdit={editHandler}
         onEnter={enterHandler}
@@ -205,7 +238,6 @@ export function focus() {
 
 <style type="text/scss">
 .txfield {
-    background-color: yellow;
     display: inline-block;
     overflow-x: hidden;
     vertical-align: middle;
