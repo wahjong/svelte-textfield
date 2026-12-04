@@ -7,10 +7,12 @@ import svgLoader from 'vite-svg-loader';
 import { visualizer } from "rollup-plugin-visualizer";
 
 function getLocalIp() {
-    for (const addresses of Object.values(os.networkInterfaces())) {
-        for (const add of addresses!) {
-            if (add.address.startsWith('10.') || add.address.startsWith('192.')) {
-                return add.address;
+    for (let interfaces of Object.values(os.networkInterfaces())) {
+        if (!interfaces) continue;
+        for (let int of interfaces) {
+            if (int.address.startsWith('10.') ||
+                int.address.startsWith('192.') ) {
+                return int.address;
             }
         }
     }

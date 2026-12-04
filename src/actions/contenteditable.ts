@@ -89,7 +89,7 @@ export function contenteditable(node: HTMLElement, type: string) {
         event: KeyboardEvent
     ) {
 
-        if (event.key == 'a' && event.ctrlKey) return;
+        if ((event.ctrlKey || event.metaKey) && ['a', 'c', 'v'].includes(event.key.toLowerCase())) return;
 
         if (
             (node.dataset.type == 'lines'
