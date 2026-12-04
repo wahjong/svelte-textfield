@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Svelte TextField</title>
+    <title>A customizable TextField component for Svelte.</title>
     <link rel="shortcut icon" href="#">
     <script type="module" src="../src/TextField.ts"></script>
     <style>
@@ -17,7 +17,7 @@
     <form>
         <p>
             <label for="id_text01" id="aaa">This is label one</label><br/>
-                data-max-length="100"
+            <textfield
                 data-aria-activedescendant="opt-1"
                 data-aria-autocomplete="inline"
                 data-aria-controls="panel-1"
@@ -26,9 +26,9 @@
                 data-aria-haspopup="menu"
                 data-aria-label="This is label"
                 data-aria-labelledby="aaa"
-            <textfield
                 data-cssclass="line"
                 data-id="id_text01"
+                data-max-length="100"
                 data-placeholder=""
                 data-type="line"
                 data-width="fit-content"
@@ -48,9 +48,7 @@
         <p>
             <label for="id_text03" id="eee">This is label three</label><br/>
             <input type="hidden" id="b" value="DDD%0AEEE">
-                data-type="lines"
-                data-max-length="100"
-                data-width="200"
+            <textfield
                 data-aria-activedescendant="opt-1"
                 data-aria-autocomplete="inline"
                 data-aria-controls="panel-1"
@@ -59,12 +57,13 @@
                 data-aria-haspopup="menu"
                 data-aria-label="This is label"
                 data-aria-labelledby="eee"
-            <textfield
                 data-cssclass="area"
                 data-field="b"
                 data-id="id_text03"
+                data-max-length="100"
                 data-placeholder="input here"
                 data-type="lines"
+                data-width="200"
             >
             </textfield>
             <span id="fff">Please input label three</span>
