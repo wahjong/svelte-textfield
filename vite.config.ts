@@ -20,8 +20,6 @@ const eth1 = getLocalIp();
 
 const usesourcemap = true;
 
-const production = process.env.NODE_ENV === 'production';
-
 export default defineConfig({
 
     plugins: [
