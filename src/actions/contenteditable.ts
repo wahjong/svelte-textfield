@@ -101,7 +101,7 @@ export function contenteditable(node: HTMLElement, type: string) {
         console.log('%ccontenteditable.handleKey', 'background-color:green', event);
         console.log('%cevent.key:%s, event.shiftKey:%s, event.ctrlKey:%s', 'background-color:purple', event.key, event.shiftKey, event.ctrlKey);
 
-        if (event.key == 'a' && event.ctrlKey) return;
+        if ((event.ctrlKey || event.metaKey) && ['a', 'c', 'v'].includes(event.key.toLowerCase())) return;
 
         if (
             (node.dataset.type == 'lines'
