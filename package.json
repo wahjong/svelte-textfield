@@ -13,7 +13,6 @@
   "type": "module",
   "scripts": {
     "start": "vite dev --open /public/TextField.html",
-    "preview": "vite preview --open editor.html",
     "build": "vite build",
     "tsconfig": "tsc --showConfig"
   },

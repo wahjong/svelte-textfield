@@ -1,4 +1,4 @@
-function html_entity_encode(str: string): string {
+function html_entity_encode(str: string) {
     return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -7,7 +7,7 @@ function html_entity_encode(str: string): string {
         .replace(/'/g, '&#x27;');
 }
 
-function html_entity_decode(str: string): string {
+function html_entity_decode(str: string) {
     return String(str)
         .replace(/&#x27;/g, '\'')
         .replace(/&quot;/g, '"')

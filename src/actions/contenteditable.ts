@@ -89,18 +89,21 @@ export function contenteditable(node: HTMLElement, type: string) {
         event: KeyboardEvent
     ) {
 
+        if (event.key == 'a' && event.ctrlKey) return;
+
         if (
             (node.dataset.type == 'lines'
                 && event.key == 'Enter'
                 && !event.shiftKey
             )
-            || (node.dataset.type == 'line' && event.key == 'Enter')
             || (event.key == 'b' && event.ctrlKey)
             || (event.key == 'i' && event.ctrlKey)
             || (event.key == 'u' && event.ctrlKey)
-            || (
-                !/ArrowLeft|ArrowRight|Left|Right|Backspace|Delete|Del/.test(event.key)
-                && this.textContent.length >= Number(node.dataset.length ?? '0')
+            || (node.dataset.type == 'line' && event.key == 'Enter')
+            || (node.dataset.length
+                    && !/ArrowLeft|ArrowRight|Left|Right|Backspace|Delete|Del/.test(event.key)
+                    && this.textContent.length >= Number(node.dataset.length
+                )
             )
         ) {
             event.preventDefault();

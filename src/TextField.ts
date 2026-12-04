@@ -7,7 +7,6 @@ interface TextFieldElement extends HTMLElement {
 }
 
 document.querySelectorAll<TextFieldElement>('textfield').forEach((ele, i) => {
-
     const name = ele.dataset.name || 'textfield_' + i;
 
     if (ele.dataset['field']) {
@@ -45,5 +44,4 @@ document.querySelectorAll<TextFieldElement>('textfield').forEach((ele, i) => {
             },
         }
     });
-
 });
