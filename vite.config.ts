@@ -8,7 +8,6 @@ import { visualizer } from "rollup-plugin-visualizer";
 
 function getLocalIp() {
     for (let interfaces of Object.values(os.networkInterfaces())) {
-        console.log('\x1b[41m%s\x1b[0m', '32:interfaces', interfaces);
         if (!interfaces) continue;
         for (let int of interfaces) {
             if (int.address.startsWith('10.') ||
