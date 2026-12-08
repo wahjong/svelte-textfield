@@ -2,7 +2,6 @@
     "compilerOptions":
     {
         "allowJs": true,
-        "checkJs": false,
         "rootDir": "../../",
         "baseUrl": ".",
         "target": "ESNEXT",
@@ -12,10 +11,7 @@
         "strict": true,
         "noImplicitAny": false,
         "noImplicitThis": false,
-        "strictNullChecks": true,
-        "esModuleInterop": true,
-        "allowSyntheticDefaultImports": true,
-        "isolatedModules": false
+        "esModuleInterop": true
     },
     "include": [
         "src"

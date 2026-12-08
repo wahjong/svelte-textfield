@@ -28,51 +28,58 @@ let {
     width,
 }: Props = $props();
 
-let root = $state<HTMLSpanElement>();
 let cedit = $state<ContentEdit>();
 
 let ariaActivedescendant = $derived(dataset['ariaActivedescendant']);
-let ariaAutocomplete: AriaAutocomplete | undefined = $derived.by(() => {
-    const value = dataset['ariaAutocomplete'];
+let ariaAutocomplete: AriaAutocomplete | undefined
+    = $derived.by(() => {
+        const value = dataset['ariaAutocomplete'];
 
-    if (
-        value === 'none'
-        || value === 'inline'
-        || value === 'list'
-        || value === 'both'
-    ) {
-        return value;
-    }
-    return undefined;
-});
+        if (
+            value === 'none'
+            || value === 'inline'
+            || value === 'list'
+            || value === 'both'
+        ) {
+            return value;
+        }
+        return undefined;
+    });
+
 let ariaControls = $derived(dataset['ariaControls']);
 let ariaDescribedby = $derived(dataset['ariaDescribedby']);
-let ariaExpanded = $derived(dataset['ariaExpanded'] ? dataset['ariaExpanded'] === 'true' : undefined);
-let ariaHaspopup: AriaHaspopup | undefined = $derived.by(() => {
-    const value = dataset['ariaHaspopup'];
+let ariaExpanded: AriaExpanded | undefined
+     = $derived(dataset['ariaExpanded']
+        ? dataset['ariaExpanded'] === 'true'
+        : undefined);
 
-    if (value === 'true') return true;
-    if (value === 'false') return false;
+let ariaHaspopup: AriaHaspopup | undefined
+     = $derived.by(() => {
+        const value = dataset['ariaHaspopup'];
 
-    if (
-        value === 'dialog'
-        || value === 'menu'
-        || value === 'grid'
-        || value === 'listbox'
-        || value === 'tree'
-    ) {
-        return value;
-    }
+        if (value === 'true') return true;
+        if (value === 'false') return false;
 
-    return undefined;
-});
+        if (
+            value === 'dialog'
+            || value === 'menu'
+            || value === 'grid'
+            || value === 'listbox'
+            || value === 'tree'
+        ) {
+            return value;
+        }
+
+        return undefined;
+    });
+
 let ariaLabel = $derived(dataset['ariaLabel']);
 let ariaLabelledby = $derived(dataset['ariaLabelledby']);
 let ariaMultiLine = $derived(type === 'lines' ? true : false);
 
 let focused = $state(false);
 
-var observer = new MutationObserver(function(mutations) {
+const observer = new MutationObserver(function(mutations) {
     mutations.forEach(function(mutation) {
         if (mutation.type === 'attributes') {
             dataset = dataset;
@@ -80,9 +87,13 @@ var observer = new MutationObserver(function(mutations) {
     });
 });
 
-if (target) {
+const initTarget = () => target as Node;
 
-    observer.observe(target, {
+const itarget = initTarget();
+
+if (itarget) {
+
+    observer.observe(itarget, {
         attributes: true,
         attributeOldValue : true,
         attributeFilter: ['data-aria-describedby','data-aria-labelledby']
@@ -128,14 +139,12 @@ export function focus() {
 
 </script>
 
-<!-- svelte-ignore a11y_no_static_element_interactions -->
 <span
     class="txfield {cssclass}"
     style={[
         width && `width:${isNaN(Number(width)) ? width : width + 'px'}`,
     ].join('')}
 
-    bind:this={root}
     class:focus={focused}
 
     onblurcontent={(event: CustomEvent) => {
@@ -192,7 +201,6 @@ export function focus() {
         onEdit={editHandler}
         onEnter={enterHandler}
         onFocus={focusHandler}
-
     />
 </span>
 
