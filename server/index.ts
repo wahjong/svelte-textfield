@@ -1,7 +1,3 @@
-/**
- * How to upload Image in Node JS and Handle File Size, Type with Multer
- * https://www.jsmount.com/upload-image-in-node-js-with-multer/
- */
 import cors from 'cors';
 import https from 'node:https';
 import compression from 'compression';
@@ -46,7 +42,6 @@ app.get('/api/', function(req, res) {
 		if (err) {
 			console.error(err);
 		}
-		console.log('data', data);
 		res.send(data);
 	});
 
@@ -54,5 +49,4 @@ app.get('/api/', function(req, res) {
 
 var httpsServer = https.createServer(credentials, app)
 	.listen(8043, eth1, () => {
-		console.log('HTTPS server starting', httpsServer.address())
 	});
