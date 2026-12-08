@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>A customizable TextField component for Svelte.</title>
+    <title>Accessible TextField component made with Svelte 5</title>
     <link rel="shortcut icon" href="#">
     <script type="module" src="../src/TextField.ts"></script>
     <style>
@@ -16,18 +16,18 @@
 <body>
     <form>
         <p>
-            <label for="id_text01" id="aaa">This is label one</label><br/>
+            <label for="id01" id="lb01">This is label one</label><br/>
             <textfield
                 data-aria-activedescendant="opt-1"
                 data-aria-autocomplete="inline"
                 data-aria-controls="panel-1"
-                data-aria-describedby="bbb"
+                data-aria-describedby="de01"
                 data-aria-expanded="false"
                 data-aria-haspopup="menu"
                 data-aria-label="This is label"
-                data-aria-labelledby="aaa"
+                data-aria-labelledby="lb01"
                 data-cssclass="line"
-                data-id="id_text01"
+                data-id="id01"
                 data-max-length="10"
                 data-placeholder=""
                 data-type="line"
@@ -35,7 +35,7 @@
             >
                 <input type="hidden" value="A">
             </textfield>
-            <span id="bbb">Please input label one</span>
+            <span id="de01">Please input label one</span>
         </p>
 
         <p>

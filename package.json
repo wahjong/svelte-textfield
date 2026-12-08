@@ -1,7 +1,7 @@
 {
   "name": "Svelte TextField",
   "version": "1.0.0",
-  "description": "A customizable TextField component for Svelte.",
+  "description": "Accessible TextField component made with Svelte 5",
   "homepage": "https://github.com/wahjong/svelte-textfield",
   "bugs": "https://github.com/wahjong/svelte-textfield/issues",
   "repository": {
@@ -12,11 +12,12 @@
   "author": "Wah Jong",
   "type": "module",
   "scripts": {
-    "start": "vite dev --open /public/TextField.html",
+    "start": "vite dev --open TextField.html",
     "build": "vite build",
     "tsconfig": "tsc --showConfig"
   },
   "dependencies": {
+    "sass": "^1.108.2",
     "tslib": "^2.9.1"
   },
   "devDependencies": {

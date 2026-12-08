@@ -1,6 +1,6 @@
 # svelte-textfield
 
-A customizable and accessible text field component for Svelte.
+Accessible TextField component made with Svelte 5.
 
 ## Features
 
@@ -25,34 +25,40 @@ npm install
 ### Basic Example
 
 ```html
-<label for="id_text01" id="aaa">This is label one</label>
+<label for="id01" id="lb01">This is label one</label>
 
 <textfield
-    data-id="id_text01"
-    data-type="line"
+    data-aria-activedescendant="opt"
+    data-aria-autocomplete="inline"
+    data-aria-controls="panel"
+    data-aria-describedby="de01"
+    data-aria-expanded="false"
+    data-aria-haspopup="menu"
+    data-aria-label="This is label"
+    data-aria-labelledby="lb01"
     data-cssclass="line"
-    data-max-length="100"
-    data-labelledby="aaa"
-    data-describedby="bbb"
+    data-id="id01"
+    data-max-length="10"
     data-placeholder=""
+    data-type="line"
     data-width="fit-content"
 >
     <input type="hidden" value="">
 </textfield>
 
-<span id="bbb">Please input label one</span>
+<span id="de01">Please input label one</span>
 ```
 
 ### Configuration
 
 The `<textfield>` element can be configured using `data-*` attributes:
 
+- `data-aria-labelledby` - Associates the field with a labelling element.
+- `data-aria-describedby` - Associates the field with descriptive text.
 - `data-id` - Sets the text field ID and allows association with `<label for="...">`.
 - `data-type` - Defines the text field type, such as `line`.
 - `data-cssclass` - Adds a custom CSS class.
 - `data-max-length` - Sets the maximum input length.
-- `data-labelledby` - Associates the field with a labelling element.
-- `data-describedby` - Associates the field with descriptive text.
 - `data-placeholder` - Sets the placeholder text.
 - `data-width` - Sets the field width, such as `fit-content`, a percentage, or a numeric value.
 
